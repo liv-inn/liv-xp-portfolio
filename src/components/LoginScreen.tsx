@@ -2,6 +2,7 @@ import { useSettings } from "../context/useSettings";
 import { LivXpLogo } from "./BootScreen";
 import { PowerIcon } from "./XpIcons";
 import livImg from "../assets/liv.webp";
+import { useWindow } from "../context/useWindowManager";
 
 interface Props {
   onLogin: () => void;
@@ -10,6 +11,12 @@ interface Props {
 
 function LoginScreen({ onLogin, onTurnOff }: Props) {
   const { t, toggleLang, lang } = useSettings();
+  const { openWindow } = useWindow();
+
+  const showResume = () => {
+    onLogin();
+    openWindow("resume");
+  };
 
   return (
     <div className="fixed inset-0 flex flex-col bg-[#5A7EDC] font-sans text-white select-none">
@@ -39,6 +46,9 @@ function LoginScreen({ onLogin, onTurnOff }: Props) {
             </span>
           </button>
           <p className="text-xs text-white/70 max-w-64">{t.login.hint}</p>
+          <button onClick={showResume} className="self-start text-sm underline underline-offset-4 hover:text-[#FFCC33] focus:text-[#FFCC33] outline-none">
+            {t.login.resume} →
+          </button>
         </div>
       </main>
 

@@ -1,60 +1,94 @@
-import { useRef, useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import { useSettings } from "../context/useSettings";
 import { sounds } from "../lib/sounds";
 
 function ResumeWindow() {
   const { t } = useSettings();
   const r = t.resume;
-  const contentRef = useRef<HTMLDivElement>(null);
   const [isGenerating, setIsGenerating] = useState(false);
 
+  // Builds the PDF from text (not a screenshot), so recruiters' screening tools can read and search it
   const handleDownloadPDF = useCallback(async () => {
-    const input = contentRef.current;
-    if (!input || isGenerating) return;
+    if (isGenerating) return;
     setIsGenerating(true);
 
     try {
-      // Heavy libs are only fetched when the user actually asks for the PDF
-      const [{ default: jsPDF }, { default: html2canvas }] = await Promise.all([import("jspdf"), import("html2canvas")]);
+      // jsPDF is only fetched when the user actually asks for the PDF
+      const { default: jsPDF } = await import("jspdf");
+      const pdf = new jsPDF({ unit: "mm", format: "a4" });
+      const margin = 16;
+      const width = pdf.internal.pageSize.getWidth() - margin * 2;
+      const bottom = pdf.internal.pageSize.getHeight() - margin;
+      let y = margin;
 
-      const canvas = await html2canvas(input, {
-        scale: 2,
-        height: input.scrollHeight,
-        windowHeight: input.scrollHeight,
-        useCORS: true,
-        backgroundColor: "#ffffff",
-        onclone: (clonedDoc) => {
-          const content = clonedDoc.querySelector<HTMLElement>("[data-resume-content]");
-          if (content) {
-            content.style.overflow = "visible";
-            content.style.height = "auto";
-            content.style.maxHeight = "none";
-          }
-          clonedDoc.querySelectorAll<HTMLElement>("hr").forEach((hr) => {
-            hr.style.borderColor = "#d1d5db";
-          });
-          clonedDoc.body.style.color = "black";
-        },
+      const ensureRoom = (height: number) => {
+        if (y + height > bottom) {
+          pdf.addPage();
+          y = margin;
+        }
+      };
+
+      const write = (text: string, opts: { size?: number; bold?: boolean; indent?: number; gap?: number } = {}) => {
+        const { size = 10, bold = false, indent = 0, gap = 0 } = opts;
+        pdf.setFont("helvetica", bold ? "bold" : "normal");
+        pdf.setFontSize(size);
+        const lineHeight = size * 0.45;
+        const lines: string[] = pdf.splitTextToSize(text, width - indent);
+        lines.forEach((line) => {
+          ensureRoom(lineHeight);
+          pdf.text(line, margin + indent, y);
+          y += lineHeight;
+        });
+        y += gap;
+      };
+
+      const bullet = (text: string) => {
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(10);
+        ensureRoom(4.5);
+        pdf.text("•", margin + 2, y);
+        write(text, { indent: 6 });
+      };
+
+      const section = (title: string) => {
+        y += 3;
+        ensureRoom(10);
+        write(title.toUpperCase(), { size: 11, bold: true });
+        pdf.setDrawColor(200);
+        pdf.line(margin, y - 2.5, margin + width, y - 2.5);
+        y += 1.5;
+      };
+
+      write("Lívia Neves", { size: 18, bold: true, gap: 1.5 });
+      write(r.headline, { size: 11, gap: 1 });
+      write("livianeves.dev@gmail.com  |  linkedin.com/in/livia-a-neves  |  github.com/liv-inn  |  liv-xp-portfolio.vercel.app", { size: 9 });
+
+      section(r.sections.summary);
+      write(r.summary);
+
+      section(r.sections.experience);
+      r.experience.forEach((job) => {
+        write(`${job.role} — ${job.company} (${job.period})`, { bold: true, gap: 0.5 });
+        job.bullets.forEach(bullet);
+        y += 2;
       });
 
-      const imgData = canvas.toDataURL("image/png");
-      const pdf = new jsPDF("p", "mm", "a4");
-      const pdfWidth = pdf.internal.pageSize.getWidth();
-      const pdfHeight = pdf.internal.pageSize.getHeight();
-      const imgHeight = pdfWidth / (canvas.width / canvas.height);
+      section(r.sections.projects);
+      r.projects.forEach((project) => {
+        write(`${project.name} (${project.stack})`, { bold: true, gap: 0.5 });
+        project.bullets.forEach(bullet);
+        y += 2;
+      });
 
-      let heightLeft = imgHeight;
-      let position = 0;
+      section(r.sections.education);
+      write(r.education.degree, { bold: true });
+      write(`${r.education.school} — ${r.education.period}`);
+      write(r.education.note);
 
-      pdf.addImage(imgData, "PNG", 0, position, pdfWidth, imgHeight);
-      heightLeft -= pdfHeight;
+      section(r.sections.skills);
+      r.skills.forEach(([label, value]) => write(`${label}: ${value}`, { gap: 0.5 }));
 
-      while (heightLeft > 0) {
-        position -= pdfHeight;
-        pdf.addPage();
-        pdf.addImage(imgData, "PNG", 0, position, pdfWidth, imgHeight);
-        heightLeft -= pdfHeight;
-      }
+      pdf.setProperties({ title: `Lívia Neves — ${r.headline}`, author: "Lívia Neves" });
       pdf.save(r.fileName);
     } catch (err) {
       console.error("Error generating PDF:", err);
@@ -63,7 +97,7 @@ function ResumeWindow() {
     } finally {
       setIsGenerating(false);
     }
-  }, [isGenerating, r.fileName, r.pdfError]);
+  }, [isGenerating, r]);
 
   return (
     <div className="bg-white font-mono text-xs h-full flex flex-col">
@@ -78,7 +112,7 @@ function ResumeWindow() {
         <span className="px-2 py-0.5 text-gray-500 cursor-default">{r.menu.edit}</span>
         <span className="px-2 py-0.5 text-gray-500 cursor-default">{r.menu.view}</span>
       </div>
-      <div className="p-4 overflow-y-auto flex-1 min-h-0" ref={contentRef} data-resume-content>
+      <div className="p-4 overflow-y-auto flex-1 min-h-0" data-resume-content>
         <h2 className="text-base font-bold">Lívia Neves</h2>
         <p>
           {r.headline}

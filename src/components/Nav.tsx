@@ -35,7 +35,9 @@ function Nav({ toggleMenu, onShowClippy }: Props) {
             return (
               <li key={win.id} className="shrink-0">
                 <button
-                  className={`flex items-center gap-1.5 px-2 h-8 text-xs w-36 sm:w-40 rounded-[3px] truncate ${
+                  aria-label={t.apps[win.type]}
+                  title={t.apps[win.type]}
+                  className={`flex items-center justify-center sm:justify-start gap-1.5 px-2 h-8 text-xs w-10 sm:w-40 rounded-[3px] truncate ${
                     isActive
                       ? "bg-[#1E52B7] shadow-[inset_1px_1px_3px_rgba(0,0,0,0.7)]"
                       : "bg-[#3C81F3] hover:bg-[#53A3FF] shadow-[inset_-1px_-1px_1px_rgba(0,0,0,0.3),inset_1px_1px_1px_rgba(255,255,255,0.3)]"
@@ -43,7 +45,7 @@ function Nav({ toggleMenu, onShowClippy }: Props) {
                   onClick={() => (isActive ? minimizeWindow(win.id) : focusWindow(win.id))}
                 >
                   <AppIconView icon={APPS[win.type].icon} alt="" className="w-4 h-4 shrink-0" />
-                  <span className="truncate">{t.apps[win.type]}</span>
+                  <span className="truncate hidden sm:inline">{t.apps[win.type]}</span>
                 </button>
               </li>
             );

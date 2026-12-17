@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useSettings } from "../context/useSettings";
 
-const BOOT_DURATION = 3200;
+const BOOT_DURATION = 1500;
 
 const HEART = ["0110110", "1111111", "1111111", "0111110", "0011100", "0001000"];
 

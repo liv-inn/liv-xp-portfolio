@@ -33,16 +33,9 @@ const T = {
 
 const projects: Project[] = [
   {
-    id: "livxp",
-    title: "Liv XP",
-    link: "https://liv-xp-portfolio.vercel.app",
-    code: "https://github.com/liv-inn/liv-xp-portfolio",
-    tools: [T.react, T.ts, T.tailwind, T.vite, T.figma],
-  },
-  {
     id: "bluezoneApp",
     title: "Blue Zone App",
-    code: "https://github.com/liv-inn",
+    code: "https://github.com/liv-inn/projeto-reactnative-bluezone",
     tools: [T.reactNative, T.ts, T.tailwind],
   },
   {
@@ -61,7 +54,15 @@ const projects: Project[] = [
     id: "landing",
     title: "Portfolio Landing Page",
     link: "https://liv-inn.github.io/portifolio-landingpage/",
+    code: "https://github.com/liv-inn/portifolio-landingpage",
     tools: [T.react, T.tailwind, T.js, T.css, T.figma],
+  },
+  {
+    id: "livxp",
+    title: "Liv XP",
+    link: "https://liv-xp-portfolio.vercel.app",
+    code: "https://github.com/liv-inn/liv-xp-portfolio",
+    tools: [T.react, T.ts, T.tailwind, T.vite, T.figma],
   },
 ];
 

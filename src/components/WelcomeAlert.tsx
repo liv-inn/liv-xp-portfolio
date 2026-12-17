@@ -23,7 +23,12 @@ const CAT = `⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀�
 ⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠙⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠋⠉⠉⠉⠁⠀⠀⠀⠀⠀⠀`;
 
 function WelcomeAlert({ id }: WindowContentProps) {
-  const { closeWindow } = useWindow();
+  const { closeWindow, openWindow } = useWindow();
+
+  const openAndClose = (type: "resume" | "projects") => {
+    closeWindow(id);
+    openWindow(type);
+  };
   const { t } = useSettings();
 
   useEffect(() => {
@@ -40,8 +45,14 @@ function WelcomeAlert({ id }: WindowContentProps) {
           <pre className="text-[7px] leading-[7px] text-gray-700 select-none" aria-hidden>{CAT}</pre>
         </div>
       </div>
-      <div className="flex justify-center p-2">
-        <button onClick={() => closeWindow(id)} className="xp-button px-8" autoFocus>
+      <div className="flex flex-wrap justify-center gap-2 p-2">
+        <button onClick={() => openAndClose("resume")} className="xp-button px-4 font-bold" autoFocus>
+          {t.welcome.resume}
+        </button>
+        <button onClick={() => openAndClose("projects")} className="xp-button px-4">
+          {t.welcome.projects}
+        </button>
+        <button onClick={() => closeWindow(id)} className="xp-button px-6">
           OK
         </button>
       </div>

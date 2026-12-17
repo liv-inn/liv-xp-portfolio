@@ -3,6 +3,7 @@ import { WindowContext } from "./WindowContext";
 import { load, save } from "../lib/storage";
 import { sounds } from "../lib/sounds";
 import { WINDOW_TYPES } from "../windows/windowTypes";
+import { APPS } from "../windows/registry";
 import type { WindowState, WindowType } from "../types";
 
 interface State {
@@ -12,7 +13,7 @@ interface State {
 }
 
 type Action =
-  | { type: "open"; windowType: WindowType }
+  | { type: "open"; windowType: WindowType; maximized?: boolean }
   | { type: "close"; id: number }
   | { type: "closeAll" }
   | { type: "minimize"; id: number }
@@ -58,7 +59,7 @@ function windowReducer(state: State, action: Action): State {
         id: state.nextId,
         type: action.windowType,
         minimized: false,
-        maximized: false,
+        maximized: action.maximized ?? false,
         zIndex,
       };
       return { windows: [...state.windows, newWindow], nextId: state.nextId + 1, highestZIndex: zIndex };
@@ -105,7 +106,10 @@ export function WindowProvider({ children }: { children: ReactNode }) {
 
   const openWindow = useCallback((windowType: WindowType) => {
     sounds.open();
-    dispatch({ type: "open", windowType });
+    // On phone-sized screens, regular windows open full-screen so they don't pile up
+    const app = APPS[windowType];
+    const maximized = window.innerWidth < 640 && !app.dialog && !app.noMaximize;
+    dispatch({ type: "open", windowType, maximized });
   }, []);
   const closeWindow = useCallback((id: number) => dispatch({ type: "close", id }), []);
   const closeAll = useCallback(() => dispatch({ type: "closeAll" }), []);

@@ -47,9 +47,10 @@ const en = {
   },
   login: {
     begin: "To begin, click your user name",
-    role: "Full Stack Developer",
+    role: "Front-End Developer",
     turnOff: "Turn off Liv XP",
     hint: "After you log on, double-click the icons to explore.",
+    resume: "Just show me the résumé",
   },
   shutdown: {
     saving: "Saving your settings...",
@@ -74,14 +75,16 @@ const en = {
   welcome: {
     hi: "Hii, I'm Liv! :D Welcome to my portfolio! ✮⋆˙",
     hint: "Double-click the desktop icons (tap on mobile) to explore.",
+    resume: "Open résumé",
+    projects: "See projects",
   },
   about: {
     tabs: { general: "General", details: "Details", interests: "Interests" },
-    role: "Junior Full Stack Developer",
+    role: "Junior Front-End Developer",
     location: "Santos – SP, Brazil",
     summaryLabel: "Summary",
     summary:
-      "Junior Full Stack Developer with hands-on front-end experience (React, TypeScript, HTML5, CSS3, JavaScript) in real-world and e-commerce (VTEX) projects, plus back-end knowledge (PHP, Laravel, Java with Spring Boot, C#) and relational databases (PostgreSQL).",
+      "Junior Front-End Developer building VTEX e-commerce interfaces with React and TypeScript at Avanti. Comfortable with HTML5, CSS3 and JavaScript, with back-end knowledge (PHP, Laravel, Java with Spring Boot, C#) and PostgreSQL.",
     skillsLabel: "Skills & Methodologies",
     details: [
       "Experienced across the full software development cycle — requirements gathering, implementation, API integration, and delivery. Familiar with Git/GitHub, Docker, Linux, and agile methodologies (Scrum).",
@@ -99,7 +102,7 @@ const en = {
   },
   resume: {
     menu: { download: "Download", generating: "Generating...", edit: "Edit", view: "View" },
-    headline: "Junior Full Stack Developer — Santos, SP, Brazil",
+    headline: "Junior Front-End Developer — Santos, SP, Brazil",
     sections: {
       summary: "Summary",
       experience: "Experience",
@@ -108,7 +111,7 @@ const en = {
       skills: "Skills",
     },
     summary:
-      "Junior Full Stack Developer with hands-on front-end experience (React, TypeScript, HTML5, CSS3, JavaScript) in real-world and e-commerce (VTEX) projects, and back-end knowledge (PHP, Laravel, Java with Spring Boot, C#) and relational databases (PostgreSQL). Involved in the full software development cycle — requirements gathering, implementation, API integration, and delivery. Familiar with version control (Git/GitHub), containerization (Docker), Linux, and agile methodologies (Scrum). Collaborative profile, eager to deepen technical knowledge and work across frontend and backend, with a focus on clean code, best practices, and continuous learning.",
+      "Junior Front-End Developer building VTEX e-commerce interfaces with React, TypeScript and GraphQL at Avanti, with a focus on responsiveness, accessibility and performance. Experience across the development cycle, from requirements to delivery, in Scrum teams. Back-end knowledge in PHP, Laravel, Java with Spring Boot, C# and PostgreSQL; familiar with Git/GitHub, Docker and Linux.",
     experience: [
       {
         role: "Front-End Development Intern (VTEX E-commerce)",
@@ -289,7 +292,7 @@ const en = {
       ["cls", "Clear the screen"],
       ["exit", "Close the prompt"],
     ] as [string, string][],
-    whoami: "liv-xp\\livia — Junior Full Stack Developer from Santos, Brazil. Loves React, TypeScript, The Sims and EXO.",
+    whoami: "liv-xp\\livia — Junior Front-End Developer from Santos, Brazil. Loves React, TypeScript, The Sims and EXO.",
     unknown: (c: string) => `'${c}' is not recognized as an internal or external command, operable program or batch file.`,
     opening: (app: string) => `Opening ${app}...`,
     unknownApp: (app: string) => `App '${app}' not found. Try: ${"resume, projects, contact, about, paint, winamp, minesweeper, recycle, mycomputer"}`,
@@ -356,9 +359,10 @@ const pt: Strings = {
   },
   login: {
     begin: "Para começar, clique no seu nome de usuário",
-    role: "Desenvolvedora Full Stack",
+    role: "Desenvolvedora Front-End",
     turnOff: "Desligar o Liv XP",
     hint: "Depois de entrar, clique duas vezes nos ícones para explorar.",
+    resume: "Ir direto para o currículo",
   },
   shutdown: {
     saving: "Salvando suas configurações...",
@@ -383,14 +387,16 @@ const pt: Strings = {
   welcome: {
     hi: "Oii, eu sou a Liv! :D Bem-vindo(a) ao meu portfólio! ✮⋆˙",
     hint: "Clique duas vezes nos ícones (ou toque no celular) para explorar.",
+    resume: "Abrir currículo",
+    projects: "Ver projetos",
   },
   about: {
     tabs: { general: "Geral", details: "Detalhes", interests: "Interesses" },
-    role: "Desenvolvedora Full Stack Júnior",
+    role: "Desenvolvedora Front-End Júnior",
     location: "Santos – SP, Brasil",
     summaryLabel: "Resumo",
     summary:
-      "Desenvolvedora Full Stack Júnior com vivência prática em front-end (React, TypeScript, HTML5, CSS3, JavaScript) em projetos reais e de e-commerce (VTEX), e conhecimento em back-end (PHP, Laravel, Java com Spring Boot, C#) e banco de dados relacional (PostgreSQL).",
+      "Desenvolvedora Front-End Júnior construindo interfaces de e-commerce VTEX com React e TypeScript na Avanti, com domínio de HTML5, CSS3 e JavaScript e conhecimento em back-end (PHP, Laravel, Java com Spring Boot, C#) e PostgreSQL.",
     skillsLabel: "Habilidades e Metodologias",
     details: [
       "Participação no ciclo completo de desenvolvimento de software — levantamento de requisitos, implementação, integração com APIs e entrega. Familiaridade com Git/GitHub, Docker, Linux e metodologias ágeis (Scrum).",
@@ -408,7 +414,7 @@ const pt: Strings = {
   },
   resume: {
     menu: { download: "Baixar", generating: "Gerando...", edit: "Editar", view: "Exibir" },
-    headline: "Desenvolvedora Full Stack Júnior — Santos, SP, Brasil",
+    headline: "Desenvolvedora Front-End Júnior — Santos, SP, Brasil",
     sections: {
       summary: "Resumo Profissional",
       experience: "Experiência",
@@ -417,7 +423,7 @@ const pt: Strings = {
       skills: "Skills Técnicas",
     },
     summary:
-      "Desenvolvedora Full Stack Júnior com vivência prática em front-end (React, TypeScript, HTML5, CSS3, JavaScript) em projetos reais e de e-commerce (VTEX), e conhecimento em back-end (PHP, Laravel, Java com Spring Boot, C#) e banco de dados relacional (PostgreSQL), com participação no ciclo completo de desenvolvimento de software — levantamento de requisitos, implementação, integração com APIs e entrega. Familiaridade com controle de versão (Git/GitHub), containerização (Docker), ambiente Linux e metodologias ágeis (Scrum). Perfil colaborativo, disposta a aprofundar conhecimentos técnicos e a atuar de forma integrada entre frontend e backend, com foco em código limpo, boas práticas e aprendizado contínuo.",
+      "Desenvolvedora Front-End Júnior construindo interfaces de e-commerce VTEX com React, TypeScript e GraphQL na Avanti, com foco em responsividade, acessibilidade e performance. Vivência no ciclo de desenvolvimento, do levantamento de requisitos à entrega, em times Scrum. Conhecimento em back-end com PHP, Laravel, Java com Spring Boot, C# e PostgreSQL; familiaridade com Git/GitHub, Docker e Linux.",
     experience: [
       {
         role: "Estágio em Desenvolvimento Front-End (E-commerce VTEX)",
@@ -598,7 +604,7 @@ const pt: Strings = {
       ["cls", "Limpa a tela"],
       ["exit", "Fecha o prompt"],
     ],
-    whoami: "liv-xp\\livia — Desenvolvedora Full Stack Júnior de Santos, Brasil. Ama React, TypeScript, The Sims e EXO.",
+    whoami: "liv-xp\\livia — Desenvolvedora Front-End Júnior de Santos, Brasil. Ama React, TypeScript, The Sims e EXO.",
     unknown: (c: string) => `'${c}' não é reconhecido como um comando interno ou externo, um programa operável ou um arquivo em lotes.`,
     opening: (app: string) => `Abrindo ${app}...`,
     unknownApp: (app: string) => `App '${app}' não encontrado. Tente: ${"resume, projects, contact, about, paint, winamp, minesweeper, recycle, mycomputer"}`,
